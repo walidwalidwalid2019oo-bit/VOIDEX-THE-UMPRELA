@@ -36,7 +36,13 @@ void main() {
         .where((module) => roomKeys.contains(module.key));
 
     for (final room in rooms) {
-      expect(find.text(room.name.toUpperCase()), findsOneWidget);
+      final roomLabel = find.text(room.name.toUpperCase());
+      await tester.scrollUntilVisible(
+        roomLabel,
+        240,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(roomLabel, findsOneWidget);
     }
   });
 
