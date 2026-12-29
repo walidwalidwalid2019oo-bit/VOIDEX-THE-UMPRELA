@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'core/modules/module_manifest.dart';
 
 void main() {
   runApp(const VoidexApp());
@@ -354,21 +355,35 @@ class _FeatureCard extends StatelessWidget {
 class _RoomGrid extends StatelessWidget {
   const _RoomGrid();
 
-  static const _rooms = <(String, IconData)>[
-    ('THE VAULT', Icons.lock_outline_rounded),
-    ('RECORD ROOM', Icons.inventory_2_outlined),
-    ('PHOTO LAB', Icons.photo_camera_outlined),
-    ('VOICE LAB', Icons.mic_none_rounded),
-    ('VIDEO LAB', Icons.movie_outlined),
-    ('MP3 ROOM', Icons.music_note_rounded),
-  ];
+  static const _roomKeys = <String>{
+    'vault',
+    'record_room',
+    'mp3_room',
+    'photo_lab',
+    'voice_lab',
+    'video_lab',
+  };
+
+  static IconData _iconFor(String key) => switch (key) {
+        'vault' => Icons.lock_outline_rounded,
+        'record_room' => Icons.inventory_2_outlined,
+        'mp3_room' => Icons.music_note_rounded,
+        'photo_lab' => Icons.photo_camera_outlined,
+        'voice_lab' => Icons.mic_none_rounded,
+        'video_lab' => Icons.movie_outlined,
+        _ => Icons.apps_rounded,
+      };
 
   @override
   Widget build(BuildContext context) {
+    final rooms = VoidexModuleCatalog.modules
+        .where((module) => _roomKeys.contains(module.key))
+        .toList(growable: false);
+
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: _rooms.length,
+      itemCount: rooms.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisSpacing: 10,
@@ -376,20 +391,24 @@ class _RoomGrid extends StatelessWidget {
         childAspectRatio: 2.35,
       ),
       itemBuilder: (context, index) {
-        final room = _rooms[index];
+        final room = rooms[index];
         return Card(
           child: InkWell(
             borderRadius: BorderRadius.circular(18),
-            onTap: () => _showComingSoon(context, room.$1),
+            onTap: () => _showComingSoon(context, room.name),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Row(
                 children: [
-                  Icon(room.$2, color: const Color(0xFFFF9A3D), size: 21),
+                  Icon(
+                    _iconFor(room.key),
+                    color: const Color(0xFFFF9A3D),
+                    size: 21,
+                  ),
                   const SizedBox(width: 9),
                   Expanded(
                     child: Text(
-                      room.$1,
+                      room.name.toUpperCase(),
                       style: const TextStyle(
                         fontSize: 10,
                         letterSpacing: 0.6,
