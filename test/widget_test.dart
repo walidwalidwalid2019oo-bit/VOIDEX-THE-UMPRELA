@@ -1,3 +1,5 @@
+import 'dart:ui' show Size;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:voidex_umbrella/main.dart';
 import 'package:voidex_umbrella/core/modules/module_manifest.dart';
@@ -21,7 +23,15 @@ void main() {
 
     expect(find.text('Your rooms'), findsOneWidget);
   });
+
   testWidgets('dashboard room cards are sourced from the module catalog', (tester) async {
+    // Use a tall viewport so every catalog-backed room card is built without
+    // depending on which nested scrollable a test finder selects.
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(const VoidexApp());
 
     const roomKeys = {
@@ -36,14 +46,7 @@ void main() {
         .where((module) => roomKeys.contains(module.key));
 
     for (final room in rooms) {
-      final roomLabel = find.text(room.name.toUpperCase());
-      await tester.scrollUntilVisible(
-        roomLabel,
-        240,
-        scrollable: find.byType(Scrollable).first,
-      );
-      expect(roomLabel, findsOneWidget);
+      expect(find.text(room.name.toUpperCase()), findsOneWidget);
     }
   });
-
 }
