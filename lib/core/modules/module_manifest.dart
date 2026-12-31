@@ -192,37 +192,37 @@ abstract final class VoidexModuleCatalog {
     GaiaSystemManifest(
       key: 'gaia',
       name: 'GAIA',
-      responsibility: 'Orchestration and world-level coordination.',
+      responsibility: 'Role definition pending an owner-approved specification.',
     ),
     GaiaSystemManifest(
       key: 'apollo',
       name: 'APOLLO',
-      responsibility: 'Knowledge and analytical work.',
+      responsibility: 'Role definition pending an owner-approved specification.',
     ),
     GaiaSystemManifest(
       key: 'hephaestus',
       name: 'HEPHAESTUS',
-      responsibility: 'Engineering and creation workflows.',
+      responsibility: 'Role definition pending an owner-approved specification.',
     ),
     GaiaSystemManifest(
       key: 'minerva',
       name: 'MINERVA',
-      responsibility: 'Reasoning and planning workflows.',
+      responsibility: 'Role definition pending an owner-approved specification.',
     ),
     GaiaSystemManifest(
       key: 'artemis',
       name: 'ARTEMIS',
-      responsibility: 'Exploration and discovery workflows.',
+      responsibility: 'Role definition pending an owner-approved specification.',
     ),
     GaiaSystemManifest(
       key: 'poseidon',
       name: 'POSEIDON',
-      responsibility: 'Systems and infrastructure workflows.',
+      responsibility: 'Role definition pending an owner-approved specification.',
     ),
     GaiaSystemManifest(
       key: 'demeter',
       name: 'DEMETER',
-      responsibility: 'Resource and environment workflows.',
+      responsibility: 'Role definition pending an owner-approved specification.',
     ),
   ];
 
