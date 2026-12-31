@@ -23,6 +23,11 @@ jobs:
           channel: stable
           cache: true
 
+      # This repository intentionally keeps platform wrappers out of source control.
+      # Generate the Android wrapper in the ephemeral CI checkout before building the APK.
+      - name: Generate Android platform wrapper
+        run: flutter create --platforms=android --org com.voidex --project-name voidex .
+
       - name: Install dependencies
         run: flutter pub get
 
